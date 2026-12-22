@@ -1,7 +1,8 @@
 import json
+from pathlib import Path
 
 def filter_users_by_field(field, value):
-    with open("users.json", "r") as file:
+    with open(Path(__file__).with_name("users.json"), "r", encoding="utf-8") as file:
         users = json.load(file)
 
     if field == "age":
@@ -13,7 +14,7 @@ def filter_users_by_field(field, value):
 
     filtered_users = [
         user for user in users
-        if (user.get(field, "").lower() == value.lower() if isinstance(value, str) else user.get(field) == value)
+        if (str(user.get(field, "")).casefold() == value.casefold() if isinstance(value, str) else user.get(field) == value)
     ]
 
     if filtered_users:
